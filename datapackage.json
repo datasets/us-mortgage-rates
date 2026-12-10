@@ -247,7 +247,7 @@
           "grid": true,
           "label": "Percent",
           "domain": [
-            2,
+            1,
             9
           ]
         },
@@ -284,7 +284,7 @@
             "text": "label",
             "textAnchor": "middle",
             "dx": 0,
-            "dy": -12,
+            "dy": 34,
             "stroke": "#111827"
           },
           {
@@ -320,23 +320,6 @@
             "dx": -6,
             "dy": -12,
             "stroke": "#111827"
-          },
-          {
-            "type": "text",
-            "staticData": [
-              {
-                "date": "2026-12-03",
-                "v": 6.5,
-                "label": "15-year: about 6.5%"
-              }
-            ],
-            "x": "date",
-            "y": "v",
-            "text": "label",
-            "textAnchor": "end",
-            "dx": 0,
-            "dy": 26,
-            "stroke": "#8b929d"
           }
         ]
       }
