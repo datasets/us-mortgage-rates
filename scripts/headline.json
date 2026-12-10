@@ -1,0 +1,16 @@
+{
+  "peakRate": 18.63,
+  "peakDate": "1981-10-09",
+  "lowRate": 2.65,
+  "lowDate": "2021-01-07",
+  "peakToLowRatio": 7,
+  "weeksUnder3": 55,
+  "recentPeakRate": 7.79,
+  "recentPeakDate": "2023-10-26",
+  "recentPeak15": 7.03,
+  "low15Rate": 2.1,
+  "latest30Rounded": 7,
+  "latest15RoundedHalf": 6.5,
+  "percentOfWeeksAboveLatestRoundedTo10": 50,
+  "firstRate": 7.33
+}

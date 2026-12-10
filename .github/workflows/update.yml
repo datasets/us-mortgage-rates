@@ -1,0 +1,48 @@
+# Re-fetches Freddie Mac's PMMS history workbook (https://www.freddiemac.com/pmms) and rebuilds data/*.csv.
+# Freddie Mac publishes on Thursdays at noon Eastern (a Wednesday when a US holiday falls on the Thursday), so this
+# runs Thursday evening UTC, one download of one file. When the data changed it passes the data gate
+# (datasets/datapressr) and is committed straight to main. If a headline number quoted in the README or a view
+# moved (scripts/headline.mjs --check), an issue flags it for an agent. The fetch fails loudly on any HTTP error,
+# a file that is not a workbook or a changed header, and nothing is pushed if the build or a check fails.
+name: update
+on:
+  schedule:
+    - cron: "23 21 * * 4"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch the PMMS workbook and build the CSV
+        run: node scripts/build.mjs
+      - uses: datasets/datapressr/.github/actions/data-gate@main
+      - name: Commit to main when the data changed
+        run: |
+          if git diff --quiet -- data/; then
+            echo "Data unchanged; nothing to do"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ archive/
+          git commit -m "Rebuild from new Freddie Mac PMMS data (week of $(tail -n 1 data/mortgage-rates-weekly.csv | cut -d, -f1))"
+          git push origin HEAD:main
+      - name: Flag moved headline numbers for an agent
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if out=$(node scripts/headline.mjs --check); then
+            echo "$out"
+            exit 0
+          fi
+          gh issue create --title "us-mortgage-rates: quoted headline figures moved ($(date -u +%F))" --body "The refresh passed the data gate and the data is on main, but figures quoted in the README and datapackage.json (description, view titles, descriptions and labels) no longer match the data. For an agent (no human review needed): update them, then scripts/headline.json (node scripts/headline.mjs > scripts/headline.json), and fact-check with node scripts/recompute.mjs. Moved: $out"

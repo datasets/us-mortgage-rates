@@ -1,0 +1,345 @@
+{
+  "name": "us-mortgage-rates",
+  "title": "US Mortgage Rates History",
+  "description": "Weekly average US mortgage rates: the 30-year fixed peaked at 18.6% in 1981 and fell to a record low of 2.65% in 2021. It is now about 7%, near the middle of more than 2,900 weeks of rates.",
+  "status": "monitored",
+  "version": "2026.12.0",
+  "keywords": [
+    "mortgage rates history",
+    "30-year fixed mortgage rate history",
+    "historical mortgage rates since 1971",
+    "average mortgage rate by week",
+    "15-year fixed mortgage rate history",
+    "Freddie Mac PMMS mortgage rates",
+    "US mortgage rates weekly",
+    "record low mortgage rate",
+    "highest mortgage rate ever 1981",
+    "5/1 ARM rate history",
+    "mortgage points and fees history",
+    "mortgage rates 2021 vs 2023"
+  ],
+  "licenses": [
+    {
+      "name": "Freddie Mac attribution",
+      "title": "Freddie Mac, in the PMMS workbook (the PMMS page adds \"or its content\" after \"document\"): \"Information from this document may be used with proper attribution. Alteration of this document is strictly prohibited.\" The Freddie Mac website Terms and Conditions also apply (see README, Source and licence).",
+      "path": "https://www.freddiemac.com/pmms"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Freddie Mac, Primary Mortgage Market Survey (PMMS), historical weekly data: Download Rates Since 1971",
+      "path": "https://www.freddiemac.com/pmms/docs/historicalweeklydata.xlsx"
+    },
+    {
+      "title": "Freddie Mac, Mortgage Rates: Primary Mortgage Market Survey (PMMS) page, FAQ and history of changes",
+      "path": "https://www.freddiemac.com/pmms"
+    },
+    {
+      "title": "Freddie Mac, Terms and Conditions",
+      "path": "https://www.freddiemac.com/terms"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "weekly",
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "weekly": {
+          "minRows": 2900,
+          "key": "date",
+          "dateField": "date"
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "path": "data/mortgage-rates-weekly.csv",
+      "name": "weekly",
+      "title": "Weekly US mortgage rates: 30-year fixed, 15-year fixed and 5/1 ARM, with points",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Week of the survey as Freddie Mac dates it: mostly Fridays until 2003, Thursdays since (Wednesday when a US holiday falls on the Thursday), with a few other days. Weekly from 1971-04-02.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "rate_30y_fixed",
+            "type": "number",
+            "description": "Average 30-year fixed-rate mortgage rate, percent. Every week from 1971-04-02.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "points_30y_fixed",
+            "type": "number",
+            "description": "Average fees and points paid with the 30-year fixed-rate mortgage, percent of the loan. Blank before 1971-05-28, in 24 weeks of 1971, and after 2022-11-10, when Freddie Mac stopped publishing it.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "rate_15y_fixed",
+            "type": "number",
+            "description": "Average 15-year fixed-rate mortgage rate, percent. From 1991-08-30.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "points_15y_fixed",
+            "type": "number",
+            "description": "Average fees and points with the 15-year fixed-rate mortgage, percent of the loan. 1991-08-30 to 2022-11-10.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "rate_5_1_arm",
+            "type": "number",
+            "description": "Average initial rate on a 5/1 hybrid adjustable-rate mortgage (fixed for five years, then adjusting yearly), percent. 2005-01-06 to 2022-11-10.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "points_5_1_arm",
+            "type": "number",
+            "description": "Average fees and points with the 5/1 ARM, percent of the loan. 2005-01-06 to 2022-11-10.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "margin_5_1_arm",
+            "type": "number",
+            "description": "Average margin on the 5/1 ARM (the amount added to the Treasury index after the fixed period), percent. 2005-01-06 to 2022-11-10."
+          },
+          {
+            "name": "spread_30y_fixed_vs_5_1_arm",
+            "type": "number",
+            "description": "30-year fixed rate minus the 5/1 ARM rate, percentage points, as Freddie Mac lists it (its \"30 yr FRM / 5/1 ARM spread\" column). 2016-01-07 to 2022-11-10."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "thirty-year-since-1971",
+      "title": "30-year fixed mortgage rate, every week since 1971",
+      "description": "Freddie Mac's weekly average 30-year fixed rate. It peaked at 18.63% in October 1981, fell over four decades to a record low of 2.65% in January 2021, and is about 7% now, near the middle of more than 2,900 weeks.",
+      "resourceName": "weekly",
+      "specType": "plot",
+      "spec": {
+        "dateFields": [
+          "date"
+        ],
+        "height": 400,
+        "marginLeft": 48,
+        "x": {
+          "label": null
+        },
+        "y": {
+          "grid": true,
+          "label": "Percent",
+          "domain": [
+            0,
+            20
+          ]
+        },
+        "marks": [
+          {
+            "type": "areaY",
+            "x": "date",
+            "y": "rate_30y_fixed",
+            "y1": 0,
+            "fill": "#111827",
+            "fillOpacity": 0.06,
+            "tip": false
+          },
+          {
+            "type": "line",
+            "x": "date",
+            "y": "rate_30y_fixed",
+            "stroke": "#111827",
+            "tip": true
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "date": "1981-10-09",
+                "v": 18.63,
+                "label": "18.63% in Oct 1981"
+              }
+            ],
+            "x": "date",
+            "y": "v",
+            "text": "label",
+            "textAnchor": "start",
+            "dx": 8,
+            "dy": 4,
+            "stroke": "#111827"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "date": "2021-01-07",
+                "v": 2.65,
+                "label": "Record low 2.65%, Jan 2021"
+              }
+            ],
+            "x": "date",
+            "y": "v",
+            "text": "label",
+            "textAnchor": "middle",
+            "dx": 0,
+            "dy": 18,
+            "stroke": "#111827"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "date": "2026-12-03",
+                "v": 7.21,
+                "label": "About 7% now"
+              }
+            ],
+            "x": "date",
+            "y": "v",
+            "text": "label",
+            "textAnchor": "end",
+            "dx": -6,
+            "dy": -12,
+            "stroke": "#111827"
+          }
+        ]
+      }
+    },
+    {
+      "name": "thirty-and-fifteen-year-since-2019",
+      "title": "30-year and 15-year mortgage rates since 2019",
+      "description": "The 30-year rate (black) and the 15-year rate (grey) since 2019. Both bottomed in 2021, at 2.65% and 2.1%, then climbed to 7.79% and 7.03% by October 2023. Now they are about 7% and 6.5%.",
+      "resourceName": "weekly",
+      "specType": "plot",
+      "spec": {
+        "dateFields": [
+          "date"
+        ],
+        "height": 380,
+        "marginLeft": 48,
+        "x": {
+          "label": null
+        },
+        "y": {
+          "grid": true,
+          "label": "Percent",
+          "domain": [
+            2,
+            9
+          ]
+        },
+        "filter": {
+          "field": "date",
+          "gte": "2019-01-01"
+        },
+        "marks": [
+          {
+            "type": "line",
+            "x": "date",
+            "y": "rate_15y_fixed",
+            "stroke": "#8b929d",
+            "tip": true
+          },
+          {
+            "type": "line",
+            "x": "date",
+            "y": "rate_30y_fixed",
+            "stroke": "#111827",
+            "tip": true
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "date": "2021-01-07",
+                "v": 2.65,
+                "label": "Low 2.65%, Jan 2021"
+              }
+            ],
+            "x": "date",
+            "y": "v",
+            "text": "label",
+            "textAnchor": "middle",
+            "dx": 0,
+            "dy": 18,
+            "stroke": "#111827"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "date": "2023-10-26",
+                "v": 7.79,
+                "label": "7.79% in Oct 2023"
+              }
+            ],
+            "x": "date",
+            "y": "v",
+            "text": "label",
+            "textAnchor": "middle",
+            "dx": 0,
+            "dy": -10,
+            "stroke": "#111827"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "date": "2026-12-03",
+                "v": 7.21,
+                "label": "30-year: about 7%"
+              }
+            ],
+            "x": "date",
+            "y": "v",
+            "text": "label",
+            "textAnchor": "end",
+            "dx": -6,
+            "dy": -12,
+            "stroke": "#111827"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "date": "2026-12-03",
+                "v": 6.5,
+                "label": "15-year: about 6.5%"
+              }
+            ],
+            "x": "date",
+            "y": "v",
+            "text": "label",
+            "textAnchor": "end",
+            "dx": -6,
+            "dy": 18,
+            "stroke": "#8b929d"
+          }
+        ]
+      }
+    }
+  ]
+}
