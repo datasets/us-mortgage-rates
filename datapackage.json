@@ -284,7 +284,7 @@
             "text": "label",
             "textAnchor": "middle",
             "dx": 0,
-            "dy": 18,
+            "dy": -12,
             "stroke": "#111827"
           },
           {
@@ -334,8 +334,8 @@
             "y": "v",
             "text": "label",
             "textAnchor": "end",
-            "dx": -6,
-            "dy": 18,
+            "dx": 0,
+            "dy": 26,
             "stroke": "#8b929d"
           }
         ]
