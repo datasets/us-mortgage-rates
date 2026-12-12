@@ -1,7 +1,7 @@
 {
   "name": "us-mortgage-rates",
-  "title": "US Mortgage Rates History",
-  "description": "Weekly average US mortgage rates: the 30-year fixed peaked at 18.6% in 1981 and fell to a record low of 2.65% in 2021. It is now about 7%, near the middle of more than 2,900 weeks of rates.",
+  "title": "US mortgage rates since 1971",
+  "description": "The average 30-year US mortgage rate is about 7%, well above its record low of 2.65% in 2021 but far below its 1981 peak of nearly 19%. Weekly average US mortgage rates since 1971 for 30-year and 15-year fixed loans and adjustable-rate loans, from Freddie Mac.",
   "status": "monitored",
   "version": "2026.12.0",
   "keywords": [
@@ -136,8 +136,8 @@
   "views": [
     {
       "name": "thirty-year-since-1971",
-      "title": "30-year fixed mortgage rate, every week since 1971",
-      "description": "Freddie Mac's weekly average 30-year fixed rate. It peaked at 18.63% in October 1981, fell over four decades to a record low of 2.65% in January 2021, and is about 7% now, near the middle of more than 2,900 weeks.",
+      "title": "Mortgage rates fell for 40 years from a 1981 peak of nearly 19%, then jumped back to 7%",
+      "description": "Freddie Mac's weekly average 30-year fixed mortgage rate, in percent.",
       "resourceName": "weekly",
       "specType": "plot",
       "spec": {
@@ -180,7 +180,7 @@
               {
                 "date": "1981-10-09",
                 "v": 18.63,
-                "label": "18.63% in Oct 1981"
+                "label": "Oct 1981: 18.6%"
               }
             ],
             "x": "date",
@@ -230,8 +230,8 @@
     },
     {
       "name": "thirty-and-fifteen-year-since-2019",
-      "title": "30-year and 15-year mortgage rates since 2019",
-      "description": "The 30-year rate (black) and the 15-year rate (grey) since 2019. Both bottomed in 2021, at 2.65% and 2.1%, then climbed to 7.79% and 7.03% by October 2023. Now they are about 7% and 6.5%.",
+      "title": "Mortgage rates nearly tripled in under three years after the 2021 low",
+      "description": "Weekly average 30-year (black) and 15-year (grey) fixed mortgage rates since 2019, in percent.",
       "resourceName": "weekly",
       "specType": "plot",
       "spec": {
@@ -293,7 +293,7 @@
               {
                 "date": "2023-10-26",
                 "v": 7.79,
-                "label": "7.79% in Oct 2023"
+                "label": "Oct 2023: 7.8%"
               }
             ],
             "x": "date",
