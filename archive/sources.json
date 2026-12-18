@@ -2,16 +2,16 @@
   {
     "url": "https://www.freddiemac.com/pmms/docs/historicalweeklydata.xlsx",
     "file": "historicalweeklydata.xlsx",
-    "retrieved": "2026-12-11",
-    "bytes": 219078,
-    "sha256": "c48c7ef9361fd6c828f14ad8d59fb82fcfcdad9851a75feb1367084731504ff7"
+    "retrieved": "2026-12-18",
+    "bytes": 218960,
+    "sha256": "65306ca488c4a6f8e41d3b70bff7187c7a35f2c74caa7c178cfcca9d28c26810"
   },
   {
     "url": "https://www.freddiemac.com/pmms",
     "file": "pmms-page.txt",
-    "retrieved": "2026-12-11",
-    "bytes": 10969,
-    "sha256": "d413e4a1e6919fc1227de1add0df94cdcd924978522051e78a23377924d1609b"
+    "retrieved": "2026-12-18",
+    "bytes": 10986,
+    "sha256": "bdeb0a0b3b4c799d38d2e1f5958e305a758d825bfc235c2617b1c3e1cd8a516c"
   },
   {
     "url": "https://www.freddiemac.com/terms",
