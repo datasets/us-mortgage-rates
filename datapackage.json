@@ -212,8 +212,8 @@
             "type": "text",
             "staticData": [
               {
-                "date": "2026-12-03",
-                "v": 7.21,
+                "date": "2026-12-17",
+                "v": 7.15,
                 "label": "About 7% now"
               }
             ],
@@ -308,8 +308,8 @@
             "type": "text",
             "staticData": [
               {
-                "date": "2026-12-03",
-                "v": 7.21,
+                "date": "2026-12-17",
+                "v": 7.15,
                 "label": "30-year: about 7%"
               }
             ],
