@@ -10,6 +10,10 @@ The average 30-year fixed US mortgage rate peaked at 18.6% in October 1981 and f
 - **Points were once a big cost.** Borrowers paid about 2.2 points on a 30-year loan in the 1980s and about 0.6 in the 2010s.
 - **The 5/1 ARM was cheaper than the 30-year fixed in 94% of the weeks it was surveyed** (879 of 932).
 
+## Stories from this data
+
+- [Will we ever see a 3% mortgage again?](https://datahub.io/blog/the-1600-mortgage): Millions of Americans are still paying one off.
+
 ## Data
 
 One CSV, `data/mortgage-rates-weekly.csv`, one row per week. Values are Freddie Mac's, rounded only to remove spreadsheet noise (for example 0.0799999 becomes 0.08); the column names are new.
